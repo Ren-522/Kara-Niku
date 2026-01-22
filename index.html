@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カラ肉 Kara-Niku</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts (Noto Sans JP) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        /* カスタムアニメーション */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+
+        /* スクロールバーのカスタマイズ */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c1917; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #44403c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #57534e; 
+        }
+    </style>
+
+    <script>
+        // Tailwindの設定拡張
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            850: '#1f1c1a',
+                            950: '#0c0a09',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-100 bg-stone-900 min-h-screen selection:bg-red-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter flex items-center gap-2">
+                <span class="text-red-500"><i data-lucide="flame" class="w-7 h-7"></i></span>
+                <!-- 店名 -->
+                <span>カラ肉 Kara-Niku</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#concept" class="hover:text-red-500 transition-colors nav-link">コンセプト</a>
+                <a href="#menu" class="hover:text-red-500 transition-colors nav-link">お品書き</a>
+                <a href="#karaoke" class="hover:text-red-500 transition-colors nav-link">カラオケ</a>
+                <a href="#access" class="hover:text-red-500 transition-colors nav-link">アクセス</a>
+                <button class="bg-gradient-to-r from-red-600 to-orange-600 px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition-transform">
+                    予約
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-stone-900/95 backdrop-blur-lg border-b border-stone-800 animate-fade-in">
+            <div class="flex flex-col p-6 gap-4 text-center">
+                <a href="#concept" class="py-2 hover:text-red-500 mobile-nav-link">コンセプト</a>
+                <a href="#menu" class="py-2 hover:text-red-500 mobile-nav-link">お品書き</a>
+                <a href="#karaoke" class="py-2 hover:text-red-500 mobile-nav-link">カラオケ</a>
+                <a href="#access" class="py-2 hover:text-red-500 mobile-nav-link">アクセス</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <!-- ■トップ画像の設定 -->
+            <img 
+                src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80" 
+                alt="Hero Background" 
+                class="w-full h-full object-cover opacity-60"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/50 to-stone-900 z-10"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-20 text-center">
+            <div class="inline-block mb-4 px-4 py-1 border border-red-500/50 rounded-full bg-red-500/10 text-red-400 text-sm tracking-widest uppercase">
+                New Open
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight tracking-tight drop-shadow-lg">
+                食べて <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">  </span> 歌おう<br />
+                <span class="text-4xl md:text-6xl mt-2 block">カラ肉 Kara-Niku</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light max-w-2xl mx-auto drop-shadow-md">
+                安い価格で食べながら、<br>
+                たくさん歌おう。
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    電話で予約
+                </button>
+                <a href="#access" class="nav-link bg-stone-800/80 backdrop-blur-sm hover:bg-stone-700/80 border border-stone-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    お店の場所
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-20 bg-stone-900 scroll-mt-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="relative p-2 bg-gradient-to-br from-red-500 to-purple-600 rounded-2xl rotate-2">
+                        <div class="bg-stone-800 h-64 md:h-96 w-full rounded-xl overflow-hidden relative group">
+                            <!-- ■コンセプト画像の設定 -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&q=80" 
+                                alt="Concept - Yakiniku" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            >
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-12 h-1 bg-red-500 block"></span>
+                        こだわり
+                    </h2>
+                    <h3 class="text-xl font-bold text-red-400 mb-4">「食べる」と「歌う」を同時に。</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        店長としての経験を活かし、独自の仕入れルート（食肉卸・Mマート等）を開拓。
+                       安い価格で食べてください！
+                        <br /><br />
+                        さらに、最新のカラオケ設備を導入。
+                        美味しい焼肉を食べながら、仲間と歌って盛り上がる。
+                        そんな贅沢な時間を、地域一番でパフォーマンスをお届けします。
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-stone-800 rounded-lg border border-stone-700 hover:border-red-500 transition-colors">
+                            <i data-lucide="utensils" class="mx-auto mb-2 text-orange-400"></i>
+                            <div class="font-bold text-sm">本格焼肉</div>
+                        </div>
+                        <div class="p-4 bg-stone-800 rounded-lg border border-stone-700 hover:border-purple-500 transition-colors">
+                            <i data-lucide="music" class="mx-auto mb-2 text-purple-400"></i>
+                            <div class="font-bold text-sm">最新DAM(Air, WAO)</div>
+                        </div>
+                        <div class="p-4 bg-stone-800 rounded-lg border border-stone-700 hover:border-yellow-500 transition-colors">
+                            <i data-lucide="star" class="mx-auto mb-2 text-yellow-400"></i>
+                            <div class="font-bold text-sm">高コスパ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Featured) -->
+    <section id="menu" class="py-20 bg-stone-950 scroll-mt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">お品書き</h2>
+                <p class="text-gray-400">独自のルートで仕入れたこだわりの肉</p>
+            </div>
+
+            <!-- おすすめメニューリスト (JSで動的生成も可能ですが、静的部分として記述) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <!-- Item 1 -->
+                <div class="flex items-start gap-4 p-4 bg-stone-900 rounded-xl hover:bg-stone-800 transition-all border border-stone-800 group hover:border-stone-700 hover:-translate-y-1">
+                    <div class="w-24 h-24 bg-stone-800 rounded-lg flex-shrink-0 overflow-hidden relative">
+                       <img src="https://i.ibb.co/Kc8BfXXC/640x640-rect-af17a4273435314764e0f3675b2fdc1a.jpg" alt="特選カルビ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-1 py-1">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-lg font-bold group-hover:text-red-400 transition-colors">特選カルビ</h3>
+                            <span class="text-xl font-bold text-red-500">980円</span>
+                        </div>
+                        <span class="text-xs text-stone-500 bg-stone-800 px-2 py-1 rounded mb-2 inline-block border border-stone-700">焼肉</span>
+                        <p class="text-gray-400 text-sm line-clamp-2">独自のルートで仕入れた、とろける脂の旨味。</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="flex items-start gap-4 p-4 bg-stone-900 rounded-xl hover:bg-stone-800 transition-all border border-stone-800 group hover:border-stone-700 hover:-translate-y-1">
+                    <div class="w-24 h-24 bg-stone-800 rounded-lg flex-shrink-0 overflow-hidden relative">
+                       <img src="https://i.ibb.co/zccJ83t/640x640-rect-fc81cbcf6f2cafd33d4a9ac62954fc60.jpg" alt="厚切り牛タン" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-1 py-1">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-lg font-bold group-hover:text-red-400 transition-colors">厚切り牛タン</h3>
+                            <span class="text-xl font-bold text-red-500">1,280円</span>
+                        </div>
+                        <span class="text-xs text-stone-500 bg-stone-800 px-2 py-1 rounded mb-2 inline-block border border-stone-700">焼肉</span>
+                        <p class="text-gray-400 text-sm line-clamp-2">食べごたえ抜群。レモンでさっぱりと。</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="flex items-start gap-4 p-4 bg-stone-900 rounded-xl hover:bg-stone-800 transition-all border border-stone-800 group hover:border-stone-700 hover:-translate-y-1">
+                    <div class="w-24 h-24 bg-stone-800 rounded-lg flex-shrink-0 overflow-hidden relative">
+                       <img src="https://i.ibb.co/Lz27NsGc/819c27ce-4c3c-40e3-8bfa-5bb5dca9e685-md-1.jpg">
+                    </div>
+                    <div class="flex-1 py-1">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-lg font-bold group-hover:text-red-400 transition-colors">壺漬けホルモン</h3>
+                            <span class="text-xl font-bold text-red-500">680円</span>
+                        </div>
+                        <span class="text-xs text-stone-500 bg-stone-800 px-2 py-1 rounded mb-2 inline-block border border-stone-700">ホルモン</span>
+                        <p class="text-gray-400 text-sm line-clamp-2">秘伝のタレに漬け込んだ自慢の一品。</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="flex items-start gap-4 p-4 bg-stone-900 rounded-xl hover:bg-stone-800 transition-all border border-stone-800 group hover:border-stone-700 hover:-translate-y-1">
+                    <div class="w-24 h-24 bg-stone-800 rounded-lg flex-shrink-0 overflow-hidden relative">
+                       <img src="https://www.gyukaku.ne.jp/img/menu/ishiyaki-bibinnba.jpg?ver=251014" alt="石焼ビビンバ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-1 py-1">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-lg font-bold group-hover:text-red-400 transition-colors">石焼ビビンバ</h3>
+                            <span class="text-xl font-bold text-red-500">880円</span>
+                        </div>
+                        <span class="text-xs text-stone-500 bg-stone-800 px-2 py-1 rounded mb-2 inline-block border border-stone-700">サイド</span>
+                        <p class="text-gray-400 text-sm line-clamp-2">〆に欠かせない、熱々の定番。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button id="open-menu-modal" class="text-white border-b border-red-500 pb-1 hover:text-red-500 transition-colors flex items-center gap-2 mx-auto">
+                    すべてのメニューを見る <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Modal (Hidden by default) -->
+    <div id="menu-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div id="modal-overlay" class="absolute inset-0 bg-black/80 backdrop-blur-sm cursor-pointer"></div>
+        
+        <!-- Modal Content -->
+        <div class="bg-stone-900 w-full max-w-5xl max-h-[85vh] rounded-2xl shadow-2xl relative z-10 flex flex-col border border-stone-700 overflow-hidden animate-fade-in-up">
+            
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-stone-800 flex justify-between items-center bg-stone-950">
+                <h3 class="text-2xl font-bold flex items-center gap-2">
+                    <i data-lucide="utensils" class="text-red-500"></i> メニュー一覧
+                </h3>
+                <button id="close-menu-modal" class="text-gray-400 hover:text-white transition-colors p-1 hover:bg-stone-800 rounded-full">
+                    <i data-lucide="x-circle" class="w-8 h-8"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-hidden flex flex-col md:flex-row">
+                <!-- Category Sidebar -->
+                <div class="w-full md:w-48 bg-stone-950 p-4 overflow-x-auto md:overflow-y-auto flex md:flex-col gap-2 border-b md:border-b-0 md:border-r border-stone-800 shrink-0" id="category-tabs">
+                    <!-- JSで動的にボタン生成 -->
+                </div>
+
+                <!-- Menu List Container -->
+                <div class="flex-1 p-6 overflow-y-auto bg-stone-900" id="menu-list-container">
+                    <h4 id="active-category-title" class="text-xl font-bold mb-6 border-l-4 border-red-500 pl-3 sticky top-0 bg-stone-900/95 backdrop-blur py-2 z-10">
+                        焼肉
+                    </h4>
+                    <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- JSで動的にアイテム生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Karaoke Section -->
+    <section id="karaoke" class="py-20 bg-gradient-to-br from-purple-900/20 to-stone-900 relative overflow-hidden scroll-mt-20">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="md:w-1/2">
+                   <div class="relative rounded-2xl overflow-hidden border-2 border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.3)] group">
+                      <div class="bg-stone-800 h-64 md:h-80 w-full flex items-center justify-center relative">
+                        <!-- ■カラオケ画像の設定 -->
+                        <img 
+                            src="https://ferret-one.akamaized.net/images/6152b05240ece001ad98e381/original.png?utime=1632809042" 
+                            alt="Karaoke" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-purple-900/30 mix-blend-overlay"></div>
+                      </div>
+                      <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 to-transparent p-6">
+                        <p class="font-bold text-lg text-white flex items-center gap-2">
+                            <i data-lucide="mic" class="w-5 h-5 text-purple-400"></i>
+                            最新機種導入
+                        </p>
+                      </div>
+                   </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+                        歌って食べて盛り上がろう。
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed mb-8">
+                        食事の後は場所を変えずにそのままカラオケへ、あるいは最初からカラオケパーティーとして。
+                        <br />
+                        株式会社第一興商の最新機器（DAM）を導入し、音響にもこだわりました。
+                        防音設備も完備しているため、周囲を気にせず思いっきり楽しめます。
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <div class="bg-purple-900/50 p-2 rounded-full text-purple-400"><i data-lucide="mic" class="w-5 h-5"></i></div>
+                            <span>最新機種 DAM AI 導入</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="bg-purple-900/50 p-2 rounded-full text-purple-400"><i data-lucide="music" class="w-5 h-5"></i></div>
+                            <span>本人映像・ライブサウンド充実</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Access & Info -->
+    <section id="access" class="py-20 bg-stone-900 scroll-mt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 flex items-center gap-2">
+                        <i data-lucide="map-pin" class="text-red-500"></i> 店舗情報
+                    </h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-gray-500 text-sm mb-1">店名</h3>
+                            <p class="text-xl font-bold">カラ肉 Kara-Niku</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm mb-1">住所</h3>
+                            <p class="text-lg">宮崎県宮崎市大橋2丁目94</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm mb-1">電話番号</h3>
+                            <p class="text-2xl font-bold font-mono text-red-400">0120-029-1818</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                           <div>
+                            <h3 class="text-gray-500 text-sm mb-1 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 営業時間</h3>
+                            <p>11:00 - 22:00 (L.O. 25:30)</p>
+                           </div>
+                           <div>
+                            <h3 class="text-gray-500 text-sm mb-1">定休日</h3>
+                            <p>不定休</p>
+                           </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-8">
+                        <button class="bg-stone-800 p-3 rounded-full hover:bg-stone-700 transition-colors group">
+                            <i data-lucide="instagram" class="text-pink-500 group-hover:scale-110 transition-transform"></i>
+                        </button>
+                        <button class="bg-stone-800 p-3 rounded-full hover:bg-stone-700 transition-colors group">
+                            <i data-lucide="twitter" class="text-blue-400 group-hover:scale-110 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-stone-800 rounded-xl h-80 flex items-center justify-center text-stone-500 relative overflow-hidden group">
+                   <!-- ■マップ画像の設定 (画像を貼れるように変更) -->
+                   <img 
+                       src="https://i.ibb.co/ycPdv01v/Chat-GPT-Image-2026-1-20-10-54-27.png" 
+                       alt="Access Map" 
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                   >
+                   <div class="absolute inset-0 bg-stone-900/10 pointer-events-none border-2 border-stone-700 rounded-xl group-hover:border-red-500/50 transition-colors"></div>
+                   
+                   <!-- オーバーレイなし (ピンマーク削除) -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-stone-800">
+        <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+            <p>&copy; <span id="year"></span> カラ肉 Kara-Niku All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Implementation -->
+    <script>
+        // アイコンの初期化
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ■■■ データ設定エリア ■■■
+        // 詳細メニューのデータ
+        const allMenus = {
+            "焼肉": [
+                { name: "特選カルビ", price: "980円", desc: "和牛の旨味を凝縮した一皿", image: "https://i.ibb.co/Kc8BfXXC/640x640-rect-af17a4273435314764e0f3675b2fdc1a.jpg" },
+                { name: "厚切り牛タン", price: "1,280円", desc: "贅沢な厚切り。食感がたまりません", image: "https://i.ibb.co/zccJ83t/640x640-rect-fc81cbcf6f2cafd33d4a9ac62954fc60.jpg" },
+                { name: "ネギ塩タン", price: "1,180円", desc: "たっぷりのネギと一緒に", image: "https://i.ibb.co/b581Dd6C/Gemini-Generated-Image-rlgrpvrlgrpvrlgr.png" },
+                { name: "ロース", price: "880円", desc: "赤身の旨味を味わうならこれ", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEUDO1YsoS4qldu0LXMtB0FXrMrocsd55UbGUR3hzmbz0cheBgqYj7hDQwdXWPoaY6BA7lgHH4BCfQAzwShxVYb8iyhyJwRT85stWGDnJxEZloPnI9hxuZIeVLPopBQhFjLcXWpfOlD7peXWb8%2B6mm2HeyEOifDqXs7gfzVBWnSuzjkzTq2ljqLHkYehxe58PjcIgoTht7vAcxxf12Tsa0Le74%2BNSkbp6zV8gOX3gLCap%2Fef7H%2BsEB15w4rVyT%2FHC0WgE1XENv7wPYDM5HaO4sNKrZno3ZKalFkcq%2FA%2FaklaJTlBk8OT5qBgVDj3zN8mRQzNwM7l1JwUQsZDs6ydzd9ebnLPR5KvhV5kcNp9d81RLi5OX3k7hkIeHEJKzDvA4glzZ1XMJ1r1bpBkvkwTgsb4A7UMid3M69Ug7f%2FJ3HaKjkguGmdM0Far1X9VpfGqgdhoq%2Bi0SeGlCcybhPczDQ9BX7MueXcX373CViV05bXGgms5cXUIbt7hBSb8djShHIWPoVNdRUkihSF0RgH4iubI%2FZKkMPOm8aKd1YFbRU23ThFayVptc9eNN2sb9jt2BvVd%2FLGoE7qh%2BYa0jIiDSKBO6C9adEtmdnaP3BO72TXY%2FeUPDJ7Q7%2Fpkg5pmc2D3&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "上ハラミ", price: "950円", desc: "ジューシーで柔らかい人気部位", image: "https://baseec-img-mng.akamaized.net/images/item/origin/66c70f643e09ba1a25d890134565370c.jpg?imformat=generic" },
+                { name: "特上盛り（3種盛り）", price: "2,480円", desc: "迷ったらこれ。本日のおすすめ3種（牛タン、ロース、白米）", image: "https://i.ibb.co/PZVwwCqB/7773d52f-afe2-416d-b43f-53e99b421b5d-md.jpg" },
+            ],
+            "ホルモン": [
+                { name: "壺漬けホルモン", price: "680円", desc: "秘伝のタレに漬け込みました", image: "https://i.ibb.co/Lz27NsGc/819c27ce-4c3c-40e3-8bfa-5bb5dca9e685-md-1.jpg" },
+                { name: "シマチョウ", price: "650円", desc: "脂の甘みが特徴の大腸", image: "https://cdn.shopify.com/s/files/1/0650/7020/2968/files/shimacho03.jpg?v=1754370645&width=2048" },
+                { name: "上ミノ", price: "780円", desc: "コリコリとした食感がクセになる", image: "https://i.ibb.co/HpYhLVX1/ab247861-e8fb-4b19-9d35-c9cc35d55fdb-md.jpg" },
+                { name: "レバー", price: "530円", desc: "よい鮮度で保ってます", image: "https://i.ibb.co/1BkGVpY/Chat-GPT-Image-2026-1-22-09-21-28.png" },
+            ],
+            "一品・ご飯": [
+                { name: "イカ", price: "500円", desc: "焦がせば焦がすほどおいしい", image: "https://i.ibb.co/vvRJFD9T/image-1.png" },
+                { name: "エビ", price: "500円", desc: "焦がせば焦がすほどおいしい", image: "https://i.ibb.co/Cpk45f3Z/Gemini-Generated-Image-26h75l26h75l26h7.png" },
+                { name: "石焼ビビンバ", price: "880円", desc: "おこげまで美味しい", image: "https://www.gyukaku.ne.jp/img/menu/ishiyaki-bibinnba.jpg?ver=251014" },
+                { name: "サラダ", price: "350円", desc: "焼肉の後のさっぱり〆", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEVekhp3E2Ctf%2BN6kGWTpC%2FDLxueCuMONmnWBMGEpb1T3Kbo00boRM2ZuxBg%2Fu%2BxWrBU0zhxA6YOlP3JvevelW2j9N%2FjSxfN2S7FtA1eD60dy4PLCE8boLxl2IuFiEBqq%2BYr9%2BX9O1ViMnkjJ5TswDiNLss4l8CtvqcspLLrfM3kRrKp0kx45nJRIUNNBLDT5nROO0Zl%2FUb8NLW4eP6oIOR97T9B%2FwMqeC7ORbNBWMhafejIMp7HY4u4SsvPQq1pxIdUKONjPGkDlpQi9LtwAX0RvIY19WskyCjk7vLY0Y%2FULG799bpGphm1rOtSnVc4EaD8WpjmdvCS1UYojCMbliFDES8dvW2m%2BVB%2FGEbsrd2bXvMzdh3gGAMF%2B6Y0q%2BCi9MYWfSemYX3W2Lokwv0WAMCV0XIJigCp68pXW4IJ0cg4avnylVB3AEyAnYaHjc%2BbvupSG3lq4vCwSmyL%2B8LHlE6YjKo5usqlZhmoT5BuLCG9CzeXrnIiEXhdnrvcR0QbDbxl8c9s2V5DaA4POXHBa1lE13vtzaD4pyn6CmzOCqXFc0JtZk7PmcMnKim2Kh45OFdIsqRw0Gmj5FiazKXzzw%3D%3D&allow_caching=true&sz=w512-k" },
+                { name: "枝豆", price: "320円", desc: "塩が効いてておいしい", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEUy3VLOtqxL8L5fYDmR1ZhuPDtYc97b9Ro2UFGk8MsDk3nlQK95eAjLyVYrleWIX6uh1uBtYiltsfJz6YE5Hko%2FyNIYuzb%2FWcx8pezjFmTK9gn%2BZgrKfp1lXnTMWQaW50rJhU4vmtc1Y14JaZQ%2BNFFGtCxUeerhKCson8eVRPwQclmkfQY%2BBUmyx33S1Yb9BRdcowQxPINt7IdBhv6VhCQPxTgFchTa3mcgeYLLIAzFLytmLeJFiXpHIkzxA1hYs2HgFr0XYlz8TMAwfT7sBgdCdwhtJAgzxjeJF35n2Fu%2Fy2OUJpjl5UNy7XI95cEsT84an6Cf4z9QSTdZHiA9b2vMNKohdX3KVaPwJkUsHsN9gAqfkBYYd3OWcy4YfiY6RFxUGZGxG%2FWoSY2Kt%2BF04lphdvdjm7kbd7vsv6lsIwxj3Twwv9Zc9hWt945kfIRoc090NShkr5i%2BVovS0gmmzGxaFFVSnhHQTECO%2FTLuyA4L1s9R5qfdXEOrG8EP1i%2Bi8qWXmZR2wuTeS561XBNS3aJs8g4I3FRxt%2FCvOiJO81SyINwuXh8clDSKFVNaWJTdnjllQeX1vLjE%2FyQbQ8yOdnX8ND42TuK4OKVcsMyuwSCLrJ6%2FX0KaBn1i09M%3D&allow_caching=true&sz=s330-c-k" },
+                { name: "キムチ盛り合わせ", price: "580円", desc: "自家製キムチ・カクテキ・オイキムチ", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEUyZOHYCOXYyOzgWxz4SQsYh6WrL93cLCBW2LNbBplrexghHRVkppmEg28ahBasTvXXNfyHnJ56RoQHRwhPa6Cy141M9sEdnjdroIN0UsLiBxbd%2FCFSmginnRw88s72%2BMZFSTCzv2AFO4siPODfB8HxbVv7VIWbHiuoGaAouTM6k%2FrFssqqQWGNCJyfkNQrr1Jsb8YpPMYcaroNcv6Z3PcqV%2B38RM4R90L7UnN2R%2BCXPB8H%2BwDnun7BMCnk0sR7K3ApkN5Rlg9Arri5CFossIHPKgPXbjEz1bHBlfrwaXFcb%2BOCuojj7mRfTRWl1JtGPbl1W80LIpzB5n%2BzcGNL7dAFeLIRz5kv7JH%2FT0TuScPKsJDVb8fXU9Cshjc3hrG1%2BuX052znYZcMTVMgZs0ad%2FVCkGzh7uog96MlOza%2BKZ3upGTBJPu%2BzjeG2bAxI%2FwCqLZ3M9Mc3pctGvdLvr7dan9wEpNBAsFNSqWLKj1drZh8XSLw0oGjPHhY0w7CAyabNeohy0t23AHXh3dMjuKqzsLGGsegjwOVRoaFp3U%2FwKZ9WdgdVq%2FYbImKr0A5v6Gu9aaZXQggU4plGmVQ%2BgU%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "たまごスープ", price: "180円", desc: "安定のおいしさ", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXj6pYtg7GhuZijlaywhUGzDkES9sNX61dXgOCewBhTaFRskTua6f9fxHnj1NXw8Ph59%2FiSwSHj7o6hFY1LltsnbFOw8e%2BT89s905Vw4UV6dX3Fn6P7f3OAZVk7Qubm1%2BcZjn%2BxheOpbWezm41kmMsH65KDijs23Yf1BPUkJS9jOuBozSQ5YBZ4HKi8zBzhVDZ0%2F%2FcPUlGyRm8JJ719sEgH1vIBYI1Cpd8FrQ6gtYcC37r6Ko4bDjrIyHpGHo6FretEbKtrcDdYaCS%2B11SMDWwkXbyADMduvqFdM7UEzWEsAODpSPR2rfgqxKaDycJJyA3qfmS4SBlJGf9gpLcQiMVFAMolozW7AtIhJQqeqUaLonelb9T8D%2FAXUXbu4IiJkqBQsXpv0qCr%2FxKwFnztaq3gd%2BkTgdZLdyAAxdo%2BFLrdSaGShX6Bxtx2qIkkivDZmN7Z%2B95dB%2BU0GKx1G8FzykNRFNg%2FYnFxLRisAFVuCx%2BNPNhlp3yoxpoPRK%2B%2FJ%2B4kdf%2F0IbLjq9KFI7a3dJOf3QRLc3jIVWfy3b8YT6payaFIbLqTQn%2FhcNPzsBFn3oEOU4HbZmF6gCJ9xf7Y06SJMUFv2fiyYHbvvrYEobBF9mPkP4gIMlP6hqmKfIA%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "冷麺", price: "480円", desc: "焼肉の後のさっぱり〆", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEU2GMrYZpqjt9IdKCDLWopo53AjGljTheSncm5LhRQ%2B0uHW36B7ebNv7YG4iTs7oeFFFIrvBBlt0BoXmjyQkpjqeAhHDDT%2F1EnRvtEP7nzAVE5YHdqswblZLbr%2ByuGYFIN%2FS9%2Fa6sBO9snrVV43A0rQ4L7eVot1cIjYaGe3OEto43GatRqiUVSGsmsCpnsKdNPAqN1GyHJeJZuv7WWI1NttoekgU6fwFV9Z9sJPFeXG1pUCFXaFdlX8tAxsGCwEUHeZGWnx77URGQc695JW7bNCivRtcr0bk%2BwHdmktCWtKO3BmDkArkB0yYRhKsAoqpsajjHGaHiDJfn%2BMcCxtza4wbQQjW5PfAcGj0IoC%2BwIN5GJ%2FdMJ8N2OzdcAtZ6HDfUWqAZjQRDsRTFvRu2iFewHy8GEDj8vopKhvsVYlIacLiM%2FIV%2BLyRx7ynkDN0N%2BfEKf6emJUJt%2B3iGAMwmpkF6%2BubDYF1536t2La%2BbvxE2Yx8bfVx3Eadtx%2BQmYqz1XDdj9D5X1%2BfKNtu9qFo4q4gz9eHd0oPuwnZbx4CDOYfCOG6O7jCiVTCXIzTgJSRlBlcCJ%2FzdZM9zTzHYXhXjf52Cs9xIvM2M7DCAjITg2tkg%2FBLmzjWEiQG8%2FaC%2Bf%2BWfELXSI%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "白米", price: "200円", desc: "お肉のお供", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEV7pudIo9PlJfkB15%2BANOb%2Fg7suHHUSKui%2Bpxa3FKA0fR7wAqJvh8sRO7zOcKYh64LiVc8tHb%2FmSI0bzSB4GtA2Dsn6O1pc3UGOdf6xOspdBq%2F9IObMnTNnow5GbhgC83FzmQtXEdhabebhYamey%2Fo2cWUOI5o9h99i4IzvW6XurUeQdZCgYFuAhrRsHBarCd37WpXWhM3njWjzBszIihX4Mlg36Myi7%2FOb7wnvsHN3GLPw0EcXyZNSGrUQnilWDRdL1WMvyTwLtGOXG%2BAcCx3OXd0XONKZdyP30CyuNR99YmLXSu0DQZ%2BKb%2BbUonsBIFk%2FcZz%2FZgf8Zkkenhyis1M3mf%2B0Rq%2Ffcaj0iNy9ZfDipew9z6c9WwSSgfwrTL0bFyT1XFvWwCqz1jVKGhWGpBO4XGnqpbWXOa56YHvXd0VPWeyWfPIahnM0dEH0bwemyZE%2Bif8nl5BTNnsd0nLrH40vaYK0lssHymYV0Jm3VZfFaVn05RM2S0SAeJAYdoEgcDqfnvxA%2BVawtFKXjjPCleKJJJw%2BcizwrDsgvwByCXDRw1eIt4IctO8zeqP8SCnxKUQQGNSs01l%2B0cAVsC2yLA%3D%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+            ],
+            "ドリンク・デザート": [
+                { name: "生ビール（中）", price: "550円", desc: "アサヒ スーパードライ", image: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&q=80" },
+                { name: "角ハイボール", price: "480円", desc: "強炭酸で爽快", image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80" },
+                { name: "レモンサワー", price: "450円", desc: "生搾りレモン使用", image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80" },
+                { name: "黒ウーロン茶", price: "350円", desc: "脂を流してすっきりと", image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=80" },
+                { name: "ソフトドリンク各種", price: "300円", desc: "コーラ・ジンジャーエール・オレンジ等", image: "https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&q=80" },
+                { name: "杏仁豆腐", price: "300円", desc: "食後のさっぱり〆", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEVqlzqzdTjVffO0I0F9ySEUcjDoZtQbRUa3ZRfcbsiHnxUjNVf9bSE60CiBEfSk44Zvet1k2ZiShJImCmkG7rfAn2CJWCJZvvBMk3UldqsN2%2FGbVrCTG%2FGbqHuK0QJnwPbKjCpBCF%2Bik24A%2FE7n5fkf2uvOcPISsiXXAsbIX14Lr098eRQJxPs3wuzzlGUS5tS%2Bz0rUSvoU0m0mnJn3cq1c8YCo5PzXUH0Qf1vgREqtZJ3nr92CbcGxsF%2FM9RXWwsfzofgs9hwasdsCtZOYcuyzcptUoIJuIEMTa%2BKSNTs8l6t3yOOZ6yywLQuK4h94g7KFlx6ad2P%2BJnMhHatbP1O5U%2B%2BqGgUxxEzpNZ2%2B27kNMC%2F5HcX6AQ3hPR0jpn5JMC%2Bcb4ks8%2B3DWmb6Toeg70S4a5GvyfrWrv1qELSb3PhPXLrrDEj26AJh9wIGk57o34uV7YlVME8J7X%2F%2B%2B9vOO6DE3st7pk99d%2BWD2aNLMUmiJoT5ruFNaIFIWjwUkF4yLchIOMtdVWR%2Fy4Ad%2BxP0ibbEowFeuMOYXtzP6UOFD7LaPKoJ56vW1ssCPD55ttyfLjChH%2FUhZ5w%2BBWNcvAk2Ct1zzDj9ZXtAIzT%2BuMxKfQSLXDylNXjzpA9C2ZzD1lcPwwA%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "ソフトクリーム", price: "200円", desc: "北海道産です", image: "https://i.ibb.co/21Bjj2kZ/511c79f0-2230-4cfe-b1da-cca3207bd069-md.jpg" },
+                { name: "わらび餅", price: "150円", desc: "懐かしい駄菓子の味", image: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEV5kuGg7kSj7hUL3mHfkQLw7VnCYsw1RL5%2BJvb%2F5jYlIoe2yIKMwvJ7SfpY3GSGwQo3cPMpLlML3OCekRYt2IxVgjySIJfeSJrWCKW3u47F8GqznDDOBHpEodf4ABbBcLTVZLP0250E5%2FKP30Z95uUAurhOTIED8kDAcfqK%2B96%2BmZnpB0ti5VAhOrC13n9xnCioAN8En28j%2BaNRYoj2Ku%2FOjV1flqhBA%2FLsKYPGoI2KZdVoJapVY9%2BVEfwwZXWkv9zdK0kCVDuHTUpQKZNf972hogV%2Bz53NAOs6ofRRTjRqfnMbJfe6uu%2BrrFl11o%2B2tj%2BvqM1RHo8QXgAIMYA0zWR%2Bao%2F%2F4FYVdcVB%2BURfZdOIiqV4cex5BX8%2Fm0EvFVezU3lT30jqqfCiT%2BHJeCpD%2B84YfH9%2Fl2xf3UmcUIofd%2FjnqV0JB9mLAgB%2BJBSWYciei9nmCkDgMBSWaGiVYFgTLqZskgZzhGYouFmomfla4ygD28FyE77bTcSfO3KDvPD%2Ffb7SbS0HC6MdnlPwTaE2dpcvuwU1GIkgiOTkYvsDmaPg5JJyhQDgDsXJ84rSAdIdcBFl8QOYt9NzSBEAjg%3D%3D&allow_caching=true&sz=w1920-h945-rw&auditContext=forDisplay" },
+                { name: "ホットケーキ", price: "500円", desc: "実家を再現しました", image: "https://i.ibb.co/KjGCqnSt/122350d4-66dc-44d9-8220-82bcd4287e86-md.jpg" },
+                { name: "チョコケーキ", price: "400円", desc: "喫茶店みたいな味？！", image: "https://i.ibb.co/1t2CLHK3/image-2.png" },
+            ]
+        };
+
+        // DOM要素
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openModalBtn = document.getElementById('open-menu-modal');
+        const closeModalBtn = document.getElementById('close-menu-modal');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const menuModal = document.getElementById('menu-modal');
+        const categoryTabs = document.getElementById('category-tabs');
+        const menuListContainer = document.getElementById('menu-items-grid');
+        const activeCategoryTitle = document.getElementById('active-category-title');
+
+        // スクロール検知
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-stone-950/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-stone-950/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+            }
+        });
+
+        // モバイルメニュー切り替え
+        const toggleMobileMenu = () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenu.classList.contains('hidden') ? 'menu' : 'x';
+            mobileMenuBtn.innerHTML = `<i data-lucide="${icon}" class="w-7 h-7"></i>`;
+            lucide.createIcons();
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // モバイルメニューのリンクをクリックしたら閉じる
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // モーダル操作
+        const openModal = () => {
+            menuModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // 背景スクロール禁止
+            renderCategories();
+            renderMenuItems('焼肉'); // 初期表示
+        };
+
+        const closeModal = () => {
+            menuModal.classList.add('hidden');
+            document.body.style.overflow = ''; // 背景スクロール許可
+        };
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+
+        // カテゴリタブのレンダリング
+        const renderCategories = () => {
+            categoryTabs.innerHTML = '';
+            Object.keys(allMenus).forEach(category => {
+                const btn = document.createElement('button');
+                const isActive = category === activeCategoryTitle.textContent.trim();
+                
+                // アイコン決定
+                let iconName = 'utensils';
+                if (category === '焼肉') iconName = 'flame';
+                if (category === 'ドリンク') iconName = 'beer';
+
+                btn.className = `px-4 py-3 rounded-lg text-left font-bold transition-all whitespace-nowrap md:whitespace-normal flex items-center gap-2 ${
+                    isActive 
+                    ? 'bg-red-600 text-white shadow-lg' 
+                    : 'text-gray-400 hover:bg-stone-800 hover:text-white'
+                }`;
+                btn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i> ${category}`;
+                
+                btn.onclick = () => {
+                    renderMenuItems(category);
+                    // タブの再描画（アクティブクラス更新のため）
+                    updateActiveTab(category);
+                };
+                categoryTabs.appendChild(btn);
+            });
+            lucide.createIcons();
+        };
+
+        const updateActiveTab = (activeCategory) => {
+            Array.from(categoryTabs.children).forEach(btn => {
+                if (btn.textContent.trim().includes(activeCategory)) {
+                    btn.className = 'px-4 py-3 rounded-lg text-left font-bold transition-all whitespace-nowrap md:whitespace-normal flex items-center gap-2 bg-red-600 text-white shadow-lg';
+                } else {
+                    btn.className = 'px-4 py-3 rounded-lg text-left font-bold transition-all whitespace-nowrap md:whitespace-normal flex items-center gap-2 text-gray-400 hover:bg-stone-800 hover:text-white';
+                }
+            });
+        };
+
+        // メニューアイテムのレンダリング
+        const renderMenuItems = (category) => {
+            activeCategoryTitle.textContent = category;
+            menuListContainer.innerHTML = '';
+            
+            allMenus[category].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-start gap-4 border-b border-stone-800 pb-4 mb-2 last:border-0 hover:bg-stone-800/50 p-3 rounded-lg transition-colors group';
+                
+                const imageHtml = item.image 
+                    ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />`
+                    : `<div class="w-full h-full flex items-center justify-center text-stone-600"><i data-lucide="utensils" class="w-5 h-5"></i></div>`;
+
+                div.innerHTML = `
+                    <div class="w-20 h-20 bg-stone-800 rounded-md overflow-hidden shrink-0">
+                        ${imageHtml}
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div class="font-bold text-lg mb-1">${item.name}</div>
+                            <div class="font-bold text-red-400 whitespace-nowrap ml-2">${item.price}</div>
+                        </div>
+                        <div class="text-sm text-gray-400 leading-snug">${item.desc}</div>
+                    </div>
+                `;
+                menuListContainer.appendChild(div);
+            });
+            lucide.createIcons();
+            updateActiveTab(category);
+        };
+        
+        // スムーススクロール（アンカーリンク用 - React版のロジックを移植）
+        document.querySelectorAll('a.nav-link, a.mobile-nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
